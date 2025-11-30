@@ -1,0 +1,25 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Environment / credentials
+.env
+
+# Redis dump / logs
+*.rdb
+*.aof
+.redis/
+
+# macOS files
+.DS_Store
+
+# Node / front-end 
+node_modules/
+dist/
