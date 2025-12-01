@@ -2,18 +2,29 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <title>FX Ranking System</title>
+    <title>外幣匯率排行榜</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
-
 <div class="container">
-    <h1>外幣匯率排行榜（即時）</h1>
-    <p class="subtitle">提供五家虛擬銀行 + 台灣銀行匯率比較</p>
+    <h1>外幣匯率排行榜</h1>
+    <p id="update-time">最後更新：--</p>
 
-    <div id="rates"></div>
+    <!-- ⭐ 貨幣 Tab 按鈕 -->
+    <div class="tabs">
+        <button class="tab active" data-curr="USD">美金(USD)</button>
+        <button class="tab" data-curr="JPY">日圓 (JPY)</button>
+        <button class="tab" data-curr="CNY">人民幣 (CNY)</button>
+        <button class="tab" data-curr="EUR">歐元 (EUR)</button>
+        <button class="tab" data-curr="GBP">英鎊 (GBP)</button>
+    </div>
+
+    <button id="btn-history" class="history-btn">查看歷史紀錄</button>
+
+    <div id="rates" class="rates-grid"></div>
 </div>
 
-<script src="/static/app.js"></script>
+<script src="/static/app_ws.js"></script>
 </body>
 </html>
