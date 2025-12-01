@@ -101,15 +101,26 @@ function render() {
             <tr><th>排行</th><th>銀行</th><th>匯率</th></tr>
     `;
 
-    buyList.forEach((item, i) => {
+    // ⭐ 並列排名（買入）
+    let lastRate = null;
+    let rank = 0;
+    let displayRank = 0;
+
+    buyList.forEach((item) => {
+        rank++;
+        if (item.rate !== lastRate) {
+            displayRank = rank;   // 新匯率 → 更新排名
+            lastRate = item.rate;
+        }
+
         html += `
-            <tr class="${i === 0 ? "rank-1" : ""}">
-              <td>${i + 1}</td>
-              <td>${item.bank}</td>
-              <td>
-                ${item.rate}
-                <span class="trend ${item.trend || "same"}">${trendIcon(item.trend)}</span>
-              </td>
+            <tr class="${displayRank === 1 ? "rank-1" : ""}">
+                <td>${displayRank}</td>
+                <td>${item.bank}</td>
+                <td>
+                    ${item.rate}
+                    <span class="trend ${item.trend || "same"}">${trendIcon(item.trend)}</span>
+                </td>
             </tr>
         `;
     });
@@ -124,15 +135,26 @@ function render() {
             <tr><th>排行</th><th>銀行</th><th>匯率</th></tr>
     `;
 
-    sellList.forEach((item, i) => {
+    // ⭐ 並列排名（賣出）
+    let lastRateS = null;
+    let rankS = 0;
+    let displayRankS = 0;
+
+    sellList.forEach((item) => {
+        rankS++;
+        if (item.rate !== lastRateS) {
+            displayRankS = rankS;
+            lastRateS = item.rate;
+        }
+
         html += `
-            <tr class="${i === 0 ? "rank-1" : ""}">
-              <td>${i + 1}</td>
-              <td>${item.bank}</td>
-              <td>
-                ${item.rate}
-                <span class="trend ${item.trend || "same"}">${trendIcon(item.trend)}</span>
-              </td>
+            <tr class="${displayRankS === 1 ? "rank-1" : ""}">
+                <td>${displayRankS}</td>
+                <td>${item.bank}</td>
+                <td>
+                    ${item.rate}
+                    <span class="trend ${item.trend || "same"}">${trendIcon(item.trend)}</span>
+                </td>
             </tr>
         `;
     });
@@ -145,6 +167,7 @@ function render() {
 
     container.innerHTML = html;
 }
+
 
 // ---------------------------------------------------------
 // 工具函式

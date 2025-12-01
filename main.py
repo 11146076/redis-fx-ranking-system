@@ -18,7 +18,7 @@ def root():
 
 
 # ---------------------------------------------------------
-# ⭐ 首次資料 API：從 Redis Sorted Set 取得排行榜 + 漲跌
+# ⭐ 首次資料 API：從 Redis Sorted Set 取得排行榜 + 漲跌，多去查每個 bank 對應的 Hash，把 trend 讀出來
 # ---------------------------------------------------------
 @app.get("/api/rates")
 async def api_rates():
@@ -29,49 +29,27 @@ async def api_rates():
         buy_key = f"rates:{curr}:buy"
         sell_key = f"rates:{curr}:sell"
 
-        # 買入：高到低
-        buy_data = await redis_client.zrevrange(buy_key, 0, -1, withscores=True)
-        # 賣出：低到高
-        sell_data = await redis_client.zrange(sell_key, 0, -1, withscores=True)
+        buy = await redis_client.zrevrange(buy_key, 0, -1, withscores=True)
+        sell = await redis_client.zrange(sell_key, 0, -1, withscores=True)
 
         buy_list = []
-        for bank, rate in buy_data:
-            prev_str = await redis_client.get(f"fx:prev_buy:{curr}:{bank}")
-            trend = "same"
-            if prev_str is not None:
-                try:
-                    prev_val = float(prev_str)
-                    if rate > prev_val:
-                        trend = "up"
-                    elif rate < prev_val:
-                        trend = "down"
-                except:
-                    pass
-
+        for bank, rate in buy:
+            hkey = f"fx:FR:{curr}:{bank}"
+            trend_buy = await redis_client.hget(hkey, "trend_buy") or "same"
             buy_list.append({
                 "bank": bank,
                 "rate": rate,
-                "trend": trend
+                "trend": trend_buy
             })
 
         sell_list = []
-        for bank, rate in sell_data:
-            prev_str = await redis_client.get(f"fx:prev_sell:{curr}:{bank}")
-            trend = "same"
-            if prev_str is not None:
-                try:
-                    prev_val = float(prev_str)
-                    if rate > prev_val:
-                        trend = "up"
-                    elif rate < prev_val:
-                        trend = "down"
-                except:
-                    pass
-
+        for bank, rate in sell:
+            hkey = f"fx:FR:{curr}:{bank}"
+            trend_sell = await redis_client.hget(hkey, "trend_sell") or "same"
             sell_list.append({
                 "bank": bank,
                 "rate": rate,
-                "trend": trend
+                "trend": trend_sell
             })
 
         result[curr] = {
@@ -80,7 +58,6 @@ async def api_rates():
         }
 
     return result
-
 
 # ---------------------------------------------------------
 # ⭐ WebSocket：把 Redis Pub/Sub 的即時更新推給前端
