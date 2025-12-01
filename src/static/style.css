@@ -1,3 +1,6 @@
+/* ================================
+   Global
+================================ */
 body {
     margin: 0;
     padding: 0;
@@ -25,64 +28,78 @@ h1 {
     margin-bottom: 20px;
 }
 
-/* ⭐ tabs 美化 */
+
+/* ================================
+   Tabs
+================================ */
 .tabs {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
+    text-align: center;
 }
 
 .tab {
-    padding: 10px 20px;
-    background: #d6e4ff;
-    border: none;
-    border-radius: 25px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #dce6f8;
+    margin-right: 6px;
     cursor: pointer;
-    font-weight: 600;
-    transition: 0.2s;
+    border: none;
+    transition: 0.15s;
 }
 
-.tab:hover,
+.tab:hover {
+    background: #b9c6dd;
+}
+
 .tab.active {
-    background: #1e4fa3;
+    background: #0f3576;
     color: white;
-    transform: translateY(-2px);
-}
-
-/* 歷史紀錄按鈕 */
-.history-btn {
-    display: block;
-    margin: 0 auto 20px auto;
-    padding: 10px 25px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    background: #f2c94c;
     font-weight: bold;
 }
 
-/* ⭐ 雙欄排版 */
-.rates-grid {
+
+/* ================================
+   Rates Layout（左右兩欄置中）
+================================ */
+/* ⭐ 強制讓買入 / 賣出兩欄左右併排且置中 */
+.rate-columns {
     display: flex;
-    gap: 20px;
+    justify-content: center;   /* 水平置中 */
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
 }
 
-/* 每欄 */
+/* ⭐ 每欄固定寬度，避免向左擠 */
 .rate-column {
     flex: 1;
+    max-width: 420px;
 }
 
+
+
+/* ================================
+   Currency Title
+================================ */
 .currency-title {
+    text-align: center;
+    background: #1e4fa3;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
     font-size: 20px;
-    margin-bottom: 10px;
     font-weight: bold;
-    color: #1e4fa3;
+    margin-bottom: 12px;
 }
 
+
+/* ================================
+   Table
+================================ */
 .rate-table {
     width: 100%;
     border-collapse: collapse;
+    text-align: center;
 }
 
 .rate-table th {
@@ -93,7 +110,6 @@ h1 {
 
 .rate-table td {
     padding: 9px;
-    text-align: center;
     border-bottom: 1px solid #e5e9f1;
 }
 
@@ -102,17 +118,46 @@ h1 {
     font-weight: bold;
 }
 
-.tab.active {
-    background-color: #0f3576; 
-    color: white;
-    border-color: #1e40af;
+
+/* ================================
+   Trend Arrows
+================================ */
+.trend {
+    margin-left: 6px;
+    font-size: 14px;
+}
+
+.trend.up {
+    color: #16a34a;
     font-weight: bold;
 }
 
-.currency-title {
-    text-align: center;
-    font-size: 20px;
+.trend.down {
+    color: #dc2626;
     font-weight: bold;
-    margin-bottom: 10px;
 }
 
+.trend.same {
+    color: #6b7280;
+}
+
+
+/* ================================
+   History Box（如果未來想用）
+================================ */
+.history-box {
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.history-box div {
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.history-box div:last-child {
+    border-bottom: none;
+}
