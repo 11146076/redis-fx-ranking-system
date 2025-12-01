@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>外幣匯率即時監控</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">外幣匯率即時監控</h1>
+
+            <div class="status-bar">
+                <span id="ws-status" class="status-indicator connecting">
+                    <span class="status-dot"></span> 連線中...
+                </span>
+                <span id="update-time" class="update-time">最後更新：--</span>
+            </div>
+        </header>
+
+        <!-- Currency Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-curr="USD">美金 USD</button>
+            <button class="tab" data-curr="JPY">日圓 JPY</button>
+            <button class="tab" data-curr="CNY">人民幣 CNY</button>
+            <button class="tab" data-curr="EUR">歐元 EUR</button>
+            <button class="tab" data-curr="GBP">英鎊 GBP</button>
+        </div>
+
+        <!-- Feature Buttons -->
+        <div class="feature-buttons">
+            <button id="toggle-calc" class="feature-btn">匯率換算機 ▾</button>
+            <button id="toggle-summary" class="feature-btn">總平均統計 ▾</button>
+        </div>
+
+        <!-- Summary -->
+        <div id="summary" class="hidden"></div>
+
+        <!-- Calculator -->
+        <div id="calc-box" class="feature-box hidden">
+            <label class="calc-label">輸入金額：</label>
+            <input type="number" id="calc-amount" placeholder="例如：888">
+
+            <div class="calc-btn-row">
+                <button id="calc-sell" class="calc-btn secondary">
+                    <span id="calc-from">外幣</span> → 台幣
+                </button>
+                <button id="calc-buy" class="calc-btn primary">
+                    台幣 → <span id="calc-to">外幣</span>
+                </button>
+            </div>
+
+            <p id="calc-result" class="calc-result"></p>
+        </div>
+
+        <!-- Rates -->
+        <div id="rates"></div>
+
+    </div>
+
+    <footer class="footer">
+        資料來源：FindRate 匯率查詢（僅供參考，實際以銀行公告為準）
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
