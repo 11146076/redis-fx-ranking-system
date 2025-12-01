@@ -161,3 +161,43 @@ h1 {
 .history-box div:last-child {
     border-bottom: none;
 }
+
+
+#calc-box {
+    margin-top: 20px;
+    text-align: center;
+    padding: 20px;
+    background: #f7f9ff;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+#calc-box input {
+    padding: 8px 12px;
+    width: 180px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.calc-btn {
+    padding: 8px 14px;
+    margin: 5px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.calc-btn:hover {
+    background: #1e4fa3;
+}
+
+#calc-result {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+

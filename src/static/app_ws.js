@@ -235,3 +235,44 @@ async function loadSummary() {
 }
 
 loadSummary();
+// ============================
+// 匯率小計算機
+// ============================
+
+function getTopRates() {
+    const data = rates[currentCurr];
+    if (!data) return null;
+
+    const topBuy = data.sell.length > 0 ? data.sell[0] : null;  // 台幣→外幣（賣出榜第一低）
+    const topSell = data.buy.length > 0 ? data.buy[0] : null;  // 外幣→台幣（買入榜第一高）
+
+    return { topBuy, topSell };
+}
+
+document.getElementById("calc-buy").onclick = () => {
+    const amount = Number(document.getElementById("calc-amount").value);
+    if (!amount || amount <= 0) {
+        return alert("請輸入正確的金額！");
+    }
+
+    const { topBuy } = getTopRates();
+    if (!topBuy) return;
+
+    const result = amount / topBuy.rate;   // 台幣 → 外幣
+    document.getElementById("calc-result").textContent =
+        `以 ${topBuy.bank} 的匯率 ${topBuy.rate}，可買到：約 ${result.toFixed(4)} ${currentCurr}`;
+};
+
+document.getElementById("calc-sell").onclick = () => {
+    const amount = Number(document.getElementById("calc-amount").value);
+    if (!amount || amount <= 0) {
+        return alert("請輸入正確的金額！");
+    }
+
+    const { topSell } = getTopRates();
+    if (!topSell) return;
+
+    const result = amount * topSell.rate;   // 外幣 → 台幣
+    document.getElementById("calc-result").textContent =
+        `以 ${topSell.bank} 的匯率 ${topSell.rate}，可換回：約 ${result.toFixed(2)} 台幣`;
+};
