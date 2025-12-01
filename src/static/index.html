@@ -11,7 +11,6 @@
     <h1>外幣匯率排行榜</h1>
     <p id="update-time">最後更新：--</p>
 
-    <!-- ⭐ 貨幣 Tab 按鈕 -->
     <div class="tabs">
         <button class="tab active" data-curr="USD">美金(USD)</button>
         <button class="tab" data-curr="JPY">日圓 (JPY)</button>
@@ -19,7 +18,13 @@
         <button class="tab" data-curr="EUR">歐元 (EUR)</button>
         <button class="tab" data-curr="GBP">英鎊 (GBP)</button>
     </div>
+
     <div id="rates" class="rates-grid"></div>
+
+    
+
+    <h2 style="text-align:center;margin-top:25px;">總平均統計</h2>
+    <div id="summary"></div>
 </div>
 
 <script src="/static/app_ws.js"></script>

@@ -185,7 +185,7 @@ function currName(code) {
 function trendIcon(trend) {
     if (trend === "up") return "🔺";
     if (trend === "down") return "🔻";
-    return "→";
+    return "";
 }
 
 function updateTime(ts) {
@@ -194,3 +194,44 @@ function updateTime(ts) {
     document.getElementById("update-time").textContent =
         "最後更新（資料）：" + d.toLocaleString("zh-TW");
 }
+
+async function loadSummary() {
+    try {
+        const res = await fetch("/api/summary");
+        const data = await res.json();
+
+        let html = `<table class="rate-table">
+            <tr>
+                <th>貨幣</th>
+                <th>買入平均</th>
+                <th>賣出平均</th>
+                <th>最高買入</th>
+                <th>最低賣出</th>
+            </tr>
+        `;
+
+        for (const curr of Object.keys(data)) {
+            const b = data[curr].buy;
+            const s = data[curr].sell;
+
+            html += `
+                <tr>
+                    <td>${currName(curr)}</td>
+                    <td>${b.avg}</td>
+                    <td>${s.avg}</td>
+                    <td>${b.max}</td>
+                    <td>${s.min}</td>
+                </tr>
+            `;
+        }
+
+        html += "</table>";
+
+        document.getElementById("summary").innerHTML = html;
+
+    } catch (err) {
+        console.error("summary error", err);
+    }
+}
+
+loadSummary();
