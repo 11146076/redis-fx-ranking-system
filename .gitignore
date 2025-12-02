@@ -1,25 +1,34 @@
-# Python cache
+# ---- Python ----
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+*.pyd
+*.log
+*.sqlite3
 
-# Virtual environment
+# 虛擬環境
+.env
+.venv
 venv/
+ENV/
+env/
 
-# Editor settings
+# VSCode / IDE
 .vscode/
 .idea/
+*.iml
 
-# Environment / credentials
-.env
-
-# Redis dump / logs
-*.rdb
-*.aof
-.redis/
-
-# macOS files
+# macOS
 .DS_Store
 
-# Node / front-end 
-node_modules/
-dist/
+# pytest / cache
+.pytest_cache/
+.mypy_cache/
+.cache/
+
+Redis dump
+dump.rdb
+
+# 其他暫存檔
+*.tmp
+*.swp

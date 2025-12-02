@@ -14,7 +14,7 @@ from services.fetcher_service import fetcher_service
 
 # 消費者任務
 async def consume_queue():
-    print("🔄 佇列消費者啟動")
+    print("佇列消費者啟動")
     
     while True:
         try:
@@ -23,14 +23,14 @@ async def consume_queue():
             await rate_service.save_rate(**data)
         
         except Exception as e:
-            print(f"❌ 消費佇列錯誤: {e}")
+            print(f"消費佇列錯誤: {e}")
             await asyncio.sleep(1)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
     await redis_client.connect()
-    print("✓ Redis 連線成功")
+    print("Redis 連線成功")
     
     asyncio.create_task(consume_queue())
     asyncio.create_task(fetcher_service.run_fetcher())
@@ -38,7 +38,7 @@ async def lifespan(app: FastAPI):
     yield
     
     await redis_client.close()
-    print("✓ Redis 連線關閉")
+    print("Redis 連線關閉")
 
 app = FastAPI(
     title="外幣匯率監控系統",
@@ -56,7 +56,7 @@ if os.path.exists(STATIC_DIR):
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
-# ==================== API ====================
+# API 
 
 @app.get("/")
 async def serve_index():
@@ -87,7 +87,7 @@ async def websocket_rates(websocket: WebSocket):
     await pubsub.subscribe("fx_updates")
 
     try:
-        print("✓ WebSocket 客戶端已連線")
+        print("WebSocket 客戶端已連線")
         
         while True:
             msg = await pubsub.get_message(ignore_subscribe_messages=True, timeout=1.0)
@@ -95,10 +95,10 @@ async def websocket_rates(websocket: WebSocket):
                 await websocket.send_json(json.loads(msg["data"]))
 
     except WebSocketDisconnect:
-        print("✓ WebSocket 客戶端已斷線")
+        print("WebSocket 客戶端已斷線")
 
     except Exception as e:
-        print(f"❌ WebSocket 錯誤: {e}")
+        print(f"WebSocket 錯誤: {e}")
 
     finally:
         await pubsub.unsubscribe("fx_updates")
